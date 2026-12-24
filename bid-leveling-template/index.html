@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Commercial Bid-Leveling Excel Template (With Exclusion Plugs &amp; Auto-Ranking) | Flowly AI</title>
+<meta name="description" content="Free commercial bid-leveling Excel template for general contractors: scope and exclusion plugs, leveled totals, auto-ranking and delta vs. low for 5 subcontractors. Includes an illustrative Division 26 demo with PDF page citations.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="/bid-leveling-template">
+<meta property="og:title" content="Free Commercial Bid-Leveling Excel Template">
+<meta property="og:description" content="Exclusion plugs, leveled totals and auto-ranking for 5 subcontractors. Free .xlsx download, no sign-up.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Inter;src:url("/assets/Inter-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("/assets/Inter-Medium.ttf");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url("/assets/Inter-SemiBold.ttf");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url("/assets/Inter-Bold.ttf");font-weight:700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("/assets/JetBrainsMono-VariableFont_wght.ttf");font-weight:100 800;font-display:swap}
+:root{--bg:#F7F6F2;--card:#FFFFFF;--line:#E2E5EA;--ink:#111827;--slate:#4B5563;--blue:#1E3A5F;--red:#B91C1C;--redbg:#FEF2F2;--green:#15803D;--greenbg:#ECFDF5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--blue)}
+.top nav a{font-size:14px;font-weight:500;text-decoration:none;margin-left:22px;color:var(--slate)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(17,24,39,.08)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-secondary{background:#fff;color:var(--blue);border-color:var(--line)}
+.btn-sm{padding:9px 14px;font-size:14px}
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+h1{font-size:44px;line-height:1.12;letter-spacing:-.025em;margin:18px 0 16px;font-weight:700}
+.lead{font-size:18px;color:var(--slate);margin:0 0 28px;max-width:560px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.micro{margin-top:14px;font-size:13.5px;color:var(--slate)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(17,24,39,.07);overflow:hidden}
+.sheet .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--slate)}
+.sheet .bar b{color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--blue);color:#fff;font-weight:600;text-align:right;padding:9px 10px;font-size:12.5px}
+th:first-child{text-align:left}
+td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left;font-family:Inter,sans-serif;font-weight:500}
+tr.total td{font-weight:700;background:#F3F6FA}
+.plug{color:var(--red)}
+.rec{background:var(--greenbg)}
+.sheet{overflow-x:auto}
+.sheet .foot{padding:10px 16px;font-size:12px;color:var(--slate);background:var(--bg)}
+.tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--redbg);color:var(--red);margin-left:6px}
+section{padding:64px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.sub{color:var(--slate);margin:0 0 32px;max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:600}
+.card p{margin:0;color:var(--slate);font-size:15px}
+.num{font-family:"JetBrains Mono",monospace;color:var(--blue);font-weight:700;font-size:13px;display:block;margin-bottom:10px}
+.video{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(17,24,39,.06)}
+video{display:block;width:100%;height:auto;background:#000}
+.demo-note{font-size:13px;color:var(--slate);margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tabs li{margin-bottom:8px;color:var(--slate)}
+.tabs b{color:var(--ink)}
+.audit{background:var(--blue);color:#fff;border-radius:16px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.audit h2{color:#fff}
+.audit p{color:#D9E1EC;margin:0 0 8px}
+.audit .btn-primary{background:#fff;color:var(--blue)}
+.audit ul{margin:14px 0 0;padding-left:18px;color:#D9E1EC}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--slate);margin:10px 0 0}
+footer{padding:36px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--slate)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:880px){table{font-size:12px}th,td{padding:8px 6px}th{font-size:11.5px}.tag{display:block;margin:3px 0 0;width:max-content}.hero-grid,.two,.audit{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}h1{font-size:34px}.hero{padding:44px 0 36px}.audit{padding:32px 24px}.top nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Flowly <span>AI</span></a>
+    <nav>
+      <a href="#inside">What's inside</a>
+      <a href="#demo">54-sec demo</a>
+      <a href="#audit">Free audit</a>
+      <a class="btn btn-primary btn-sm" href="/downloads/Flowly_Commercial_Bid_Leveling_Template.xlsx" download>Download .xlsx</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Free Excel download · No sign-up</span>
+      <h1>Free Commercial Bid-Leveling Excel Template (With Exclusion Plugs &amp; Auto-Ranking)</h1>
+      <p class="lead">Put up to 5 subcontractor bids side by side, add back excluded or missing scope as plugs, and see who is actually lowest once every bid covers the same scope. Built for commercial GC estimators.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/downloads/Flowly_Commercial_Bid_Leveling_Template.xlsx" download>Download the free template (.xlsx)</a>
+        <a class="btn btn-secondary" href="#demo">Watch the 54-second demo</a>
+      </div>
+      <p class="micro">Opens in Excel, Google Sheets or LibreOffice · Works for any trade division · Flowly AI, Langford, BC</p>
+    </div>
+
+    <div class="sheet" aria-label="Illustrative demo leveling summary">
+      <div class="bar"><b>Leveled comparison · Div 26 Electrical</b><span>Lakeshore Commerce Centre</span></div>
+      <table>
+        <thead><tr><th>Bidder</th><th>Base bid</th><th>Plugs</th><th>Leveled</th><th>Rank</th></tr></thead>
+        <tbody>
+          <tr><td>Northline Electric Ltd.<span class="tag">was #1</span></td><td>$418,500</td><td class="plug">+$88,500</td><td>$507,000</td><td>4</td></tr>
+          <tr><td>Apex Power Solutions</td><td>$445,000</td><td class="plug">+$40,500</td><td>$485,500</td><td>3</td></tr>
+          <tr class="rec"><td>Westmark Electric Ltd.</td><td>$454,800</td><td>–</td><td>$454,800</td><td>1</td></tr>
+          <tr><td>Harbour City Electrical Inc.</td><td>$462,000</td><td class="plug">+$6,500</td><td>$468,500</td><td>2</td></tr>
+          <tr><td>Summit Electrical Contractors</td><td>$558,000</td><td>–</td><td>$558,000</td><td>5</td></tr>
+          <tr class="total"><td>Apparent low vs. leveled low</td><td></td><td></td><td class="plug">$52,200</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="foot">Illustrative demo. Fictional project, bidders and prices, included as the second tab of the template.</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="inside">
+  <div class="wrap">
+    <h2>What the template does</h2>
+    <p class="sub">The formulas are already built. You type the scope items, plug values, statuses and base bids.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">01</span><h3>Exclusion &amp; scope plugs</h3><p>Pick a status for each scope item: Included, Excluded, Missing, By others, Allowance short. Excluded, missing and by-others items pull the GC plug value in automatically.</p></div>
+      <div class="card"><span class="num">02</span><h3>Leveled totals &amp; auto-ranking</h3><p>Leveled total = base bid + plugs. Each bidder is ranked by base bid and again by leveled total, so you see who moved and why.</p></div>
+      <div class="card"><span class="num">03</span><h3>Delta vs. low &amp; recommended award</h3><p>Shows how far each leveled bid sits above the lowest, and highlights the lowest leveled bidder as the recommended award.</p></div>
+      <div class="card"><span class="num">04</span><h3>PDF page citations</h3><p>Columns for source PDF and page, plus a note per bidder per item, so every plug can be traced back to the clause it came from.</p></div>
+      <div class="card"><span class="num">05</span><h3>Summary cards</h3><p>Apparent low bid, lowest leveled bid, the gap between them, and the recommended award, all at the top of the sheet.</p></div>
+      <div class="card"><span class="num">06</span><h3>Filled-in demo tab</h3><p>An illustrative Division 26 example with 5 bidders and a citation log, so you can see exactly how plugs change the ranking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>See it done for you in 54 seconds</h2>
+    <p class="sub">How Flowly reads a scope sheet and sub quotes, finds buried exclusions with page citations, levels the bids and exports the result to Excel.</p>
+    <div class="video">
+      <video controls preload="metadata" playsinline poster="/assets/demo-poster.jpg">
+        <source src="/assets/flowly-bid-leveling-demo-v2.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+    </div>
+    <p class="demo-note">Illustrative demo using the fictional Lakeshore Commerce Centre Division 26 package. Captions are burned in, so it works on mute.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Two tabs in the workbook</h2>
+    <div class="two">
+      <div class="card tabs">
+        <h3>Blank Bid-Leveling Template</h3>
+        <ul>
+          <li><b>5 subcontractors</b>, 25 scope rows, status dropdowns</li>
+          <li><b>Base bid, scope/exclusion plugs, leveled total</b></li>
+          <li><b>Auto-rank</b> by base and by leveled total</li>
+          <li><b>Delta vs. lowest</b> leveled bid</li>
+          <li><b>Recommended award</b> highlight</li>
+        </ul>
+      </div>
+      <div class="card tabs">
+        <h3>Illustrative Demo (Div 26)</h3>
+        <ul>
+          <li>Lakeshore Commerce Centre electrical package (illustrative)</li>
+          <li>Apparent low bidder at <b>$418,500</b> carries <b>$88,500</b> in exclusions from page 2 of its quote</li>
+          <li>Leveled, it drops from rank 1 to rank 4 at <b>$507,000</b></li>
+          <li>Lowest leveled bid is <b>$454,800</b>, <b>$52,200</b> below the apparent low bidder's leveled total</li>
+          <li>Citation log with file and page for every exclusion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta-row" style="margin-top:24px">
+      <a class="btn btn-primary" href="/downloads/Flowly_Commercial_Bid_Leveling_Template.xlsx" download>Download the free template (.xlsx)</a>
+    </div>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="wrap">
+    <div class="audit">
+      <div>
+        <h2>Send 1 Past Job for a Free 24-Hour Audit (No Software Logins)</h2>
+        <p>Email 1 scope sheet and 8–12 sub PDF quotes from a closed job. Within 24 hours you get back a leveled Excel workbook with every exclusion, omission and allowance gap cited to its PDF page.</p>
+        <ul>
+          <li>No charge</li>
+          <li>No software logins</li>
+          <li>Sent by email, nothing to install</li>
+        </ul>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="mailto:sanan.shah@flowlyai.ca?subject=Free%2024-hour%20past-job%20bid%20leveling%20audit">Request the free audit</a>
+        <p style="margin-top:12px;font-size:14px">or email sanan.shah@flowlyai.ca</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Do I need to give an email address to download it?</summary><p>No. The download starts right away and no sign-up is required.</p></details>
+    <details><summary>Which trades does it work for?</summary><p>Any division. The demo tab uses Division 26 electrical, but the scope rows are free text, so mechanical, drywall, glazing or site work all fit.</p></details>
+    <details><summary>Where do plug values come from?</summary><p>You enter your own GC plug value for each scope item, meaning what it would cost you to carry that scope. The template adds it wherever a bidder excluded, omitted or left that item to others.</p></details>
+    <details><summary>Is the demo real project data?</summary><p>No. The Lakeshore Commerce Centre demo is illustrative: the project, subcontractors, prices and quotes are fictional and shown only to demonstrate the method.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Flowly AI · Langford, BC · <a href="mailto:sanan.shah@flowlyai.ca">sanan.shah@flowlyai.ca</a> · <a href="/">Commercial Bid Leveling</a></span>
+    
+  </div>
+</footer>
+</body>
+</html>
