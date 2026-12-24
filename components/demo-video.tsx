@@ -1,0 +1,26 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Play } from "lucide-react";
+
+export function DemoVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  return (
+    <div className="relative border border-foreground/15 bg-[#f4f3ef] shadow-[0_24px_60px_-32px_rgba(20,16,12,0.35)]">
+      <video ref={ref} controls={started} playsInline preload="none" poster={poster} aria-label={label} onPlay={() => setStarted(true)} className="block aspect-video w-full">
+        <source src={src} type="video/mp4" />
+        <a href={src}>Download the video</a>
+      </video>
+      {!started && (
+        <button type="button" onClick={() => ref.current?.play()} className="group absolute inset-0 grid place-items-center bg-foreground/5 transition-colors hover:bg-foreground/10">
+          <span className="inline-flex h-14 items-center gap-3 rounded-full bg-foreground px-7 font-medium text-background shadow-lg transition-transform duration-300 group-hover:scale-[1.03]">
+            <Play aria-hidden="true" className="w-4 h-4 fill-current" />
+            Play demo · 0:54
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}

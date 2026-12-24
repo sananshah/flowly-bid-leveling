@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(0.985 0.002 90);
+  --foreground: oklch(0.12 0.01 60);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --border: oklch(0.88 0.01 90);
+  /* Bid-sheet states. Used only where a number or clause means something. */
+  --gap: #b3261e;
+  --award: #17693a;
+  --award-tint: #edf6ee;
+  --marker: #f8dc8f;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument), "Instrument Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-paper: "Times New Roman", Times, serif;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.3125rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 2rem;
+  --text-5xl: 2.625rem;
+  --text-6xl: 3.25rem;
+  --text-7xl: 3.875rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-gap: var(--gap);
+  --color-award: var(--award);
+  --color-award-tint: var(--award-tint);
+  --color-marker: var(--marker);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--marker);
+  }
+}
+
+@layer utilities {
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Hero entrance: plays from first paint, so the headline never waits for JavaScript. */
+.hero-in {
+  animation: hero-in var(--hero-dur, 700ms) cubic-bezier(0.4, 0, 0.2, 1) var(--hero-delay, 0ms) both;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-y, 1rem));
+  }
+}
+
+/* Scroll reveals, driven by data-inview from components/in-view.tsx.
+   No attribute = final state, so everything is visible without JavaScript. */
+@keyframes v-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes v-mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+.v-mark {
+  background-image: linear-gradient(var(--marker), var(--marker));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.3s;
+}
+[data-inview="false"] .v-fade-up {
+  opacity: 0;
+}
+[data-inview="false"] .v-mark {
+  background-size: 0% 100%;
+}
+[data-inview="true"] .v-fade-up {
+  animation: v-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--v-delay, 0ms) both;
+}
+[data-inview="true"] .v-mark {
+  animation: v-mark 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--v-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-in,
+  .v-fade-up,
+  .v-mark {
+    animation: none !important;
+  }
+  [data-inview] .v-fade-up {
+    opacity: 1;
+  }
+  [data-inview] .v-mark {
+    background-size: 100% 100%;
+  }
+}
