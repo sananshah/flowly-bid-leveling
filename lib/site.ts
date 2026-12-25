@@ -4,8 +4,8 @@ export const site = {
   email: "sanan.shah@flowlyai.ca",
   location: "Langford, BC",
   template: "/downloads/Flowly_Commercial_Bid_Leveling_Template.xlsx",
-  demoVideo: "/assets/flowly-bid-leveling-demo-v2.mp4",
-  demoPoster: "/assets/demo-poster-v2.jpg",
+  demoVideo: "/video/flowly-bid-leveling-demo.mp4",
+  demoPoster: "/video/flowly-bid-leveling-demo-poster.jpg",
 } as const;
 
 export function mailto(subject: string, body?: string) {

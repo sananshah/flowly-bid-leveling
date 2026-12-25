@@ -54,7 +54,7 @@ export default function Home() {
               <DemoVideo src={site.demoVideo} poster={site.demoPoster} label="54-second bid leveling walkthrough with captions" />
             </div>
             <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
-              <strong className="font-medium text-foreground">{DEMO_LABEL}.</strong> Fictional project, bidders and prices. Captions are on screen, so it works on mute.
+              Watch the 54-second bid leveling walkthrough, an <strong className="font-medium text-foreground">{DEMO_LABEL}</strong> Division 26 demo. Fictional project, bidders and prices. Captions are on screen, so it works on mute.
             </p>
           </InView>
         </section>
